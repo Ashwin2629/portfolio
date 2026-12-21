@@ -6,7 +6,7 @@
   "resumeUrl": "resume.pdf",
   "email": "karthikg2629@gmail.com",
   "github": "https://github.com/Ashwin2629",
-  "linkedin": "linkedin.com/in/ashwinkarthik26",
+  "linkedin": "https://www.linkedin.com/in/ashwinkarthik26/",
   "about": [
     "I'm Ashwin Karthik G, a Computer Science & Engineering undergraduate focused on building practical software from first principles.",
     "I work across C, C++, Java, SQL/MySQL, and modern web tech—turning coursework and side ideas into working projects."
@@ -44,7 +44,7 @@
       "title": "Personal Portfolio CMS",
       "desc": "Neo-brutalist single-file portfolio with a live GitHub-backed Admin Mode and auto-deploy on Vercel.",
       "tech": "HTML / CSS / JS / GitHub API",
-      "link": "https://github.com/Ashwin2629/portfolio"
+      "link": "https://github.com/yourusername/portfolio"
     }
   ]
 }
