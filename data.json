@@ -9,7 +9,7 @@
   "linkedin": "https://linkedin.com/in/yourusername",
   "about": [
     "I'm Ashwin Karthik G, a Computer Science & Engineering undergraduate focused on building practical software from first principles.",
-    "I work across C, C++, Java, SQL/MySQL, and modern web tech\u2014turning coursework and side ideas into working projects."
+    "I work across C, C++, Java, SQL/MySQL, and modern web tech—turning coursework and side ideas into working projects."
   ],
   "stats": [
     {
@@ -46,5 +46,6 @@
       "tech": "HTML / CSS / JS / GitHub API",
       "link": "https://github.com/yourusername/portfolio"
     }
-  ]
+  ],
+  "resumeUpdatedAt": "1797830621081"
 }
