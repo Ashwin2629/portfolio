@@ -4,9 +4,9 @@
   "heroHeadline": "CODE. BUILD. SHIP.",
   "heroSub": "Computer Science & Engineering student crafting clean software, web apps, and database-driven systems.",
   "resumeUrl": "resume.pdf",
-  "email": "karthikg2629@gmail.com",
-  "github": "https://github.com/Ashwin2629",
-  "linkedin": "https://www.linkedin.com/in/ashwinkarthik26",
+  "email": "your@email.com",
+  "github": "https://github.com/yourusername",
+  "linkedin": "https://linkedin.com/in/yourusername",
   "about": [
     "I'm Ashwin Karthik G, a Computer Science & Engineering undergraduate focused on building practical software from first principles.",
     "I work across C, C++, Java, SQL/MySQL, and modern web tech—turning coursework and side ideas into working projects."
@@ -41,10 +41,10 @@
   ],
   "projects": [
     {
-      "title": "Personal Portfolio CMS",
-      "desc": "Neo-brutalist single-file portfolio with a live GitHub-backed Admin Mode and auto-deploy on Vercel.",
-      "tech": "HTML / CSS / JS / GitHub API",
-      "link": "https://github.com/Ashwin2629"
+      "title": "portfolio",
+      "desc": "Built a zero-cost, neo-brutalist single-file portfolio hosted on Vercel with a hidden Admin Mode (unlocked via logo clicks or URL flag). Powered by the GitHub REST API and a scoped Fine-Grained Token, edits to text, projects, skills, and even resume PDF uploads commit straight to the repository and trigger automatic live redeploys—no database required.",
+      "tech": "Tech Stack-HTML / CSS / JavaScript / GitHub REST API / Vercel",
+      "link": "https://github.com/Ashwin2629/portfolio"
     }
   ]
 }
