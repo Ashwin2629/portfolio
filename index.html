@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwin Karthik G — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffdf5;
+      --ink: #0a0a0a;
+      --accent: #ffde03;
+      --accent-2: #00f0ff;
+      --card: #ffffff;
+      --border: 3px solid #0a0a0a;
+      --shadow: 6px 6px 0px #0a0a0a;
+      --shadow-sm: 4px 4px 0px #0a0a0a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      background-image: radial-gradient(#0a0a0a22 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      background: var(--accent);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.35rem 0.75rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--accent);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn-cyan { background: var(--accent-2); }
+    .btn-white { background: var(--card); }
+    .btn-danger { background: #ff595e; color: #fff; }
+
+    /* Sections */
+    .container { max-width: 1080px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+
+    .hero {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 2.8rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-2);
+      border: var(--border);
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; margin-bottom: 1rem; }
+    .hero p { font-size: 1.05rem; max-width: 680px; margin-bottom: 1.8rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .section-title {
+      display: inline-block;
+      background: var(--accent);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.35rem 1rem;
+      font-size: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    /* About & Stats */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--accent-2);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .stat-card .val { font-family: 'Archivo Black', sans-serif; font-size: 1.4rem; }
+    .stat-card .lbl { font-size: 0.8rem; font-weight: 700; margin-top: 0.25rem; }
+
+    /* Skills */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3.5rem; }
+    .skill-chip {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 0.45rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .project-tech {
+      display: inline-block;
+      background: var(--accent);
+      border: 2px solid var(--ink);
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--accent);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      border-top: var(--border);
+      background: var(--card);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Admin Modal & Panel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.8rem;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .admin-panel {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      width: min(440px, calc(100vw - 2rem));
+      max-height: 78vh;
+      background: var(--card);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+    }
+    .admin-panel.open { display: flex; }
+    .admin-panel.dock-left { right: auto; left: 1rem; }
+
+    .admin-header {
+      background: var(--accent);
+      border-bottom: var(--border);
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .admin-tabs {
+      display: flex;
+      border-bottom: var(--border);
+      background: #f3f1e7;
+      overflow-x: auto;
+    }
+    .admin-tab {
+      padding: 0.5rem 0.75rem;
+      border: none;
+      border-right: 2px solid var(--ink);
+      background: transparent;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .admin-tab.active { background: var(--accent-2); }
+
+    .admin-body {
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 2px solid var(--ink);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+
+    .item-box {
+      border: 2px solid var(--ink);
+      padding: 0.7rem;
+      background: #fffdf5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .admin-footer {
+      border-top: var(--border);
+      padding: 0.7rem;
+      background: #f3f1e7;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .status-msg { font-size: 0.78rem; font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand" id="logoTrigger" title="Portfolio">AKG</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.pdf" class="btn" data-resume-link target="_blank" rel="noopener noreferrer">Resume ↓</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge" id="viewRole">CSE UNDERGRAD & BUILDER</div>
+      <h1 id="viewHeadline">CODE. BUILD. SHIP.</h1>
+      <p id="viewSub">Computer Science & Engineering student crafting clean software, web apps, and database-driven systems.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">View Projects →</a>
+        <a href="resume.pdf" class="btn btn-cyan" data-resume-link target="_blank" rel="noopener noreferrer">Open Resume ↓</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About & Stats</h2>
+      <div class="about-grid">
+        <div class="card about-text" id="viewAbout"></div>
+        <div class="stats-grid" id="viewStats"></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-wrap" id="viewSkills"></div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid" id="viewProjects"></div>
+    </section>
+
+    <section id="contact" class="contact-box">
+      <h2 style="font-size: 2rem; margin-bottom: 0.6rem;">Let's Connect</h2>
+      <p style="font-weight: 700;">Open to collaborations, internships, and interesting builds.</p>
+      <div class="contact-links">
+        <a id="viewEmail" href="mailto:your@email.com" class="btn btn-white">Email Me</a>
+        <a id="viewGithub" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">GitHub</a>
+        <a id="viewLinkedin" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="btn btn-white">LinkedIn</a>
+        <a href="resume.pdf" class="btn" data-resume-link target="_blank" rel="noopener noreferrer">Resume ↓</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="viewFooter">© 2026 ASHWIN KARTHIK G</span>
+  </footer>
+
+  <!-- Admin Login Modal (GitHub Fine-Grained Token) -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3 style="margin-bottom: 0.5rem;">Admin Mode</h3>
+      <p style="font-size: 0.82rem; margin-bottom: 1rem;">
+        Paste your GitHub Fine-Grained Token (saved only in this tab's session storage, never in code) to commit live edits to <strong>data.json</strong> and <strong>resume.pdf</strong>.
+      </p>
+      <div class="field" style="margin-bottom: 1rem;">
+        <label for="ghTokenInput">GitHub Personal Access Token</label>
+        <input type="password" id="ghTokenInput" placeholder="github_pat_..." />
+      </div>
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <button class="btn" id="loginBtn">Unlock Live CMS</button>
+        <button class="btn btn-cyan" id="localPreviewBtn">Local Preview Only</button>
+        <button class="btn btn-white" id="cancelLoginBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <aside class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <span>ADMIN CMS</span>
+      <div style="display:flex; gap:0.4rem;">
+        <button class="btn btn-white" style="padding:0.2rem 0.5rem; font-size:0.75rem;" id="dockBtn">⇄ Move</button>
+        <button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.75rem;" id="closeAdminBtn">✕</button>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="hero">Hero & Resume</button>
+      <button class="admin-tab" data-tab="about">About & Stats</button>
+      <button class="admin-tab" data-tab="skills">Skills</button>
+      <button class="admin-tab" data-tab="projects">Projects</button>
+      <button class="admin-tab" data-tab="contact">Contact</button>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+    <div class="admin-footer">
+      <button class="btn" id="saveGithubBtn" style="font-size:0.78rem; padding:0.4rem 0.7rem;">Save Live to GitHub</button>
+      <button class="btn btn-white" id="exportJsonBtn" style="font-size:0.78rem; padding:0.4rem 0.7rem;">Download data.json</button>
+      <span class="status-msg" id="saveStatus"></span>
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURE YOUR GITHUB REPOSITORY HERE
+    // =========================================================================
+    const GITHUB_OWNER = 'Ashwin2629';
+    const GITHUB_REPO  = 'portfolio';
+    const DATA_PATH    = 'data.json';
+    const RESUME_PATH  = 'resume.pdf';
+    const BRANCH       = 'main';
+
+    const DEFAULT_DATA = {
+      name: 'ASHWIN KARTHIK G',
+      role: 'CSE UNDERGRAD & BUILDER',
+      heroHeadline: 'CODE. BUILD. SHIP.',
+      heroSub: 'Computer Science & Engineering student crafting clean software, web apps, and database-driven systems.',
+      resumeUrl: 'resume.pdf',
+      email: 'your@email.com',
+      github: 'https://github.com/yourusername',
+      linkedin: 'https://linkedin.com/in/yourusername',
+      about: [
+        "I'm Ashwin Karthik G, a Computer Science & Engineering undergraduate focused on building practical software from first principles.",
+        "I work across C, C++, Java, SQL/MySQL, and modern web tech—turning coursework and side ideas into working projects."
+      ],
+      stats: [
+        { value: 'CSE', label: 'B.Tech Undergrad' },
+        { value: 'Java/C++', label: 'Core Languages' },
+        { value: 'MySQL', label: 'Databases' },
+        { value: '2026', label: 'Building Daily' }
+      ],
+      skills: ['C', 'C++', 'Java', 'MySQL', 'JDBC', 'HTML/CSS/JS', 'Git & GitHub', 'Data Structures'],
+      projects: [
+        {
+          title: 'Personal Portfolio CMS',
+          desc: 'Neo-brutalist single-file portfolio with a live GitHub-backed Admin Mode and auto-deploy on Vercel.',
+          tech: 'HTML / CSS / JS / GitHub API',
+          link: 'https://github.com/yourusername/portfolio'
+        }
+      ]
+    };
+
+    const LOCAL_RESUME_KEY = 'akg_resume_pdf_v1';
+    let state = structuredClone(DEFAULT_DATA);
+    let activeTab = 'hero';
+    let pendingResumeFile = null;
+
+    // =========================================================================
+    // 2. LOAD LIVE data.json ON PAGE LOAD
+    // =========================================================================
+    async function loadPortfolioData() {
+      try {
+        const res = await fetch(`./${DATA_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const remote = await res.json();
+          state = { ...structuredClone(DEFAULT_DATA), ...remote };
+        }
+      } catch {
+        // Fallback to DEFAULT_DATA when opened locally via file://
+      }
+      renderSite();
+    }
+
+    function renderSite() {
+      document.title = `${state.name} — Portfolio`;
+      document.getElementById('viewRole').textContent = state.role || '';
+      document.getElementById('viewHeadline').textContent = state.heroHeadline || '';
+      document.getElementById('viewSub').textContent = state.heroSub || '';
+      document.getElementById('viewFooter').textContent = `© ${new Date().getFullYear()} ${state.name}`;
+
+      // About
+      const aboutEl = document.getElementById('viewAbout');
+      aboutEl.innerHTML = '';
+      (state.about || []).forEach(p => {
+        const el = document.createElement('p');
+        el.textContent = p;
+        aboutEl.appendChild(el);
+      });
+
+      // Stats
+      const statsEl = document.getElementById('viewStats');
+      statsEl.innerHTML = '';
+      (state.stats || []).forEach(s => {
+        const box = document.createElement('div');
+        box.className = 'stat-card';
+        box.innerHTML = `<div class="val"></div><div class="lbl"></div>`;
+        box.querySelector('.val').textContent = s.value;
+        box.querySelector('.lbl').textContent = s.label;
+        statsEl.appendChild(box);
+      });
+
+      // Skills
+      const skillsEl = document.getElementById('viewSkills');
+      skillsEl.innerHTML = '';
+      (state.skills || []).forEach(sk => {
+        const chip = document.createElement('span');
+        chip.className = 'skill-chip';
+        chip.textContent = sk;
+        skillsEl.appendChild(chip);
+      });
+
+      // Projects
+      const projEl = document.getElementById('viewProjects');
+      projEl.innerHTML = '';
+      (state.projects || []).forEach(pr => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <div>
+            <h3></h3>
+            <p style="font-size:0.9rem; margin-bottom:0.7rem;"></p>
+            <span class="project-tech"></span>
+          </div>
+          <div><a class="btn btn-white" target="_blank" rel="noopener noreferrer">View Project →</a></div>
+        `;
+        card.querySelector('h3').textContent = pr.title;
+        card.querySelector('p').textContent = pr.desc;
+        card.querySelector('.project-tech').textContent = pr.tech;
+        card.querySelector('a').href = pr.link || '#';
+        projEl.appendChild(card);
+      });
+
+      // Contact
+      const emailEl = document.getElementById('viewEmail');
+      emailEl.href = state.email ? `mailto:${state.email}` : '#';
+      document.getElementById('viewGithub').href = state.github || '#';
+      document.getElementById('viewLinkedin').href = state.linkedin || '#';
+
+      // Resume links (cache-busted if a GitHub resume commit just happened)
+      const cacheBust = state.resumeUpdatedAt ? `?v=${encodeURIComponent(state.resumeUpdatedAt)}` : '';
+      const baseResume = state.resumeUrl || RESUME_PATH;
+      const finalResume = baseResume.startsWith('http') ? baseResume : `${baseResume}${cacheBust}`;
+      document.querySelectorAll('a[data-resume-link]').forEach(link => {
+        link.href = finalResume;
+      });
+    }
+
+    // =========================================================================
+    // 3. RESUME BLOB URL HANDLER (for local preview uploads)
+    // =========================================================================
+    function dataUrlToBlob(dataUrl) {
+      const [meta, base64] = dataUrl.split(',');
+      const mime = (meta.match(/:(.*?);/) || [])[1] || 'application/pdf';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+
+    document.querySelectorAll('a[data-resume-link]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_RESUME_KEY) || 'null');
+        if (saved && saved.dataUrl) {
+          e.preventDefault();
+          const blobUrl = URL.createObjectURL(dataUrlToBlob(saved.dataUrl));
+          const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+          if (!win) {
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = saved.name || 'resume.pdf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        }
+      });
+    });
+
+    // =========================================================================
+    // 4. GITHUB API HELPERS (Commit data.json and/or resume.pdf to main)
+    // =========================================================================
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    async function getFileSha(repoPath, headers) {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
+      const getRes = await fetch(`${apiUrl}?ref=${BRANCH}`, { headers });
+      if (!getRes.ok) return undefined;
+      const existing = await getRes.json();
+      return existing.sha;
+    }
+
+    async function commitBase64File(repoPath, base64Content, message, token) {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      const sha = await getFileSha(repoPath, headers);
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message,
+          content: base64Content,
+          branch: BRANCH,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub API error (${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    async function saveToGitHub(portfolioData, token, resumeFile) {
+      let resumeCommitted = false;
+      if (resumeFile) {
+        const buffer = await resumeFile.arrayBuffer();
+        const resumeBase64 = arrayBufferToBase64(buffer);
+        await commitBase64File(
+          RESUME_PATH,
+          resumeBase64,
+          `Update ${RESUME_PATH} via Admin Mode`,
+          token
+        );
+        portfolioData.resumeUrl = RESUME_PATH;
+        portfolioData.resumeUpdatedAt = String(Date.now());
+        resumeCommitted = true;
+      }
+
+      const jsonText = JSON.stringify(portfolioData, null, 2);
+      const jsonBase64 = btoa(unescape(encodeURIComponent(jsonText)));
+      await commitBase64File(
+        DATA_PATH,
+        jsonBase64,
+        resumeCommitted
+          ? 'Update portfolio content and resume via Admin Mode'
+          : 'Update portfolio content via Admin Mode',
+        token
+      );
+      return { resumeCommitted };
+    }
+
+    // =========================================================================
+    // 5. ADMIN TRIGGER (5 clicks on AKG logo OR ?owner=1)
+    // =========================================================================
+    const loginModal = document.getElementById('loginModal');
+    const adminPanel = document.getElementById('adminPanel');
+    const saveStatus = document.getElementById('saveStatus');
+
+    let clicks = 0, clickTimer;
+    document.getElementById('logoTrigger').addEventListener('click', () => {
+      clicks++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => clicks = 0, 1200);
+      if (clicks >= 5) {
+        clicks = 0;
+        openLoginOrAdmin();
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('owner') === '1') {
+      openLoginOrAdmin();
+    }
+
+    function openLoginOrAdmin() {
+      if (sessionStorage.getItem('gh_pat')) {
+        openAdmin();
+      } else {
+        loginModal.classList.add('open');
+      }
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const token = document.getElementById('ghTokenInput').value.trim();
+      if (!token) return alert('Paste your GitHub Fine-Grained Token first.');
+      sessionStorage.setItem('gh_pat', token);
+      loginModal.classList.remove('open');
+      openAdmin();
+    });
+
+    document.getElementById('localPreviewBtn').addEventListener('click', () => {
+      loginModal.classList.remove('open');
+      openAdmin();
+    });
+
+    document.getElementById('cancelLoginBtn').addEventListener('click', () => loginModal.classList.remove('open'));
+    document.getElementById('closeAdminBtn').addEventListener('click', () => adminPanel.classList.remove('open'));
+    document.getElementById('dockBtn').addEventListener('click', () => adminPanel.classList.toggle('dock-left'));
+
+    function openAdmin() {
+      adminPanel.classList.add('open');
+      renderAdminTab();
+    }
+
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        renderAdminTab();
+      });
+    });
+
+    function renderAdminTab() {
+      const body = document.getElementById('adminBody');
+      body.innerHTML = '';
+
+      if (activeTab === 'hero') {
+        const pendingLabel = pendingResumeFile
+          ? `Queued for GitHub commit: ${pendingResumeFile.name} (${Math.round(pendingResumeFile.size / 1024)} KB)`
+          : 'No new PDF queued. Selecting a PDF commits it to resume.pdf when you click Save Live to GitHub.';
+        body.innerHTML = `
+          <div class="field"><label>Name</label><input id="fName" value="${escapeAttr(state.name)}"></div>
+          <div class="field"><label>Role Badge</label><input id="fRole" value="${escapeAttr(state.role)}"></div>
+          <div class="field"><label>Hero Headline</label><input id="fHeadline" value="${escapeAttr(state.heroHeadline)}"></div>
+          <div class="field"><label>Hero Subtitle</label><textarea id="fSub">${escapeHtml(state.heroSub)}</textarea></div>
+          <div class="field"><label>Public Resume URL (default: resume.pdf)</label><input id="fResumeUrl" value="${escapeAttr(state.resumeUrl)}"></div>
+          <div class="item-box">
+            <label style="font-size:0.78rem;font-weight:700;">Upload & Publish Resume PDF (Live to GitHub)</label>
+            <input type="file" id="fResumeFile" accept="application/pdf">
+            <p id="resumeQueueStatus" style="font-size:0.74rem;font-weight:700;">${escapeHtml(pendingLabel)}</p>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-cyan" id="uploadResumeNowBtn" style="padding:0.3rem 0.6rem;font-size:0.74rem;">Upload resume.pdf Now</button>
+              <button type="button" class="btn btn-white" id="clearResumeQueueBtn" style="padding:0.3rem 0.6rem;font-size:0.74rem;">Clear Queue</button>
+            </div>
+          </div>
+        `;
+        body.querySelector('#fName').oninput = e => { state.name = e.target.value; renderSite(); };
+        body.querySelector('#fRole').oninput = e => { state.role = e.target.value; renderSite(); };
+        body.querySelector('#fHeadline').oninput = e => { state.heroHeadline = e.target.value; renderSite(); };
+        body.querySelector('#fSub').oninput = e => { state.heroSub = e.target.value; renderSite(); };
+        body.querySelector('#fResumeUrl').oninput = e => { state.resumeUrl = e.target.value; renderSite(); };
+
+        body.querySelector('#fResumeFile').onchange = e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          if (file.type !== 'application/pdf') {
+            alert('Please choose a valid PDF file.');
+            e.target.value = '';
+            return;
+          }
+          if (file.size > 12 * 1024 * 1024) {
+            alert('PDF is too large for GitHub Contents API (keep under ~12 MB).');
+            e.target.value = '';
+            return;
+          }
+          pendingResumeFile = file;
+          body.querySelector('#resumeQueueStatus').textContent =
+            `Queued for GitHub commit: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+          // Also store a local preview copy if small enough
+          if (file.size <= 2.5 * 1024 * 1024) {
+            const r = new FileReader();
+            r.onload = () => {
+              try {
+                localStorage.setItem(LOCAL_RESUME_KEY, JSON.stringify({ name: file.name, dataUrl: r.result }));
+              } catch { /* ignore quota errors */ }
+            };
+            r.readAsDataURL(file);
+          }
+        };
+
+        body.querySelector('#clearResumeQueueBtn').onclick = () => {
+          pendingResumeFile = null;
+          localStorage.removeItem(LOCAL_RESUME_KEY);
+          body.querySelector('#fResumeFile').value = '';
+          body.querySelector('#resumeQueueStatus').textContent =
+            'Queued upload cleared. Public links use resume.pdf or your Resume URL.';
+        };
+
+        body.querySelector('#uploadResumeNowBtn').onclick = async () => {
+          if (!pendingResumeFile) {
+            return alert('Select a PDF file first.');
+          }
+          const token = sessionStorage.getItem('gh_pat');
+          if (!token) {
+            return alert('Unlock with a GitHub token to publish resume.pdf live.');
+          }
+          if (GITHUB_OWNER === 'YOUR_GITHUB_USERNAME') {
+            return alert('Set GITHUB_OWNER at the top of index.html before uploading to GitHub.');
+          }
+          saveStatus.textContent = 'Uploading resume.pdf...';
+          try {
+            const buffer = await pendingResumeFile.arrayBuffer();
+            const resumeBase64 = arrayBufferToBase64(buffer);
+            await commitBase64File(
+              RESUME_PATH,
+              resumeBase64,
+              `Update ${RESUME_PATH} via Admin Mode`,
+              token
+            );
+            state.resumeUrl = RESUME_PATH;
+            state.resumeUpdatedAt = String(Date.now());
+            const jsonText = JSON.stringify(state, null, 2);
+            const jsonBase64 = btoa(unescape(encodeURIComponent(jsonText)));
+            await commitBase64File(DATA_PATH, jsonBase64, 'Sync resume metadata in data.json', token);
+            pendingResumeFile = null;
+            renderSite();
+            renderAdminTab();
+            saveStatus.textContent = 'resume.pdf published! Vercel updates in ~15–30s.';
+          } catch (err) {
+            saveStatus.textContent = `Error: ${err.message}`;
+          }
+        };
+      }
+
+      if (activeTab === 'about') {
+        const list = document.createElement('div');
+        list.style.display = 'flex';
+        list.style.flexDirection = 'column';
+        list.style.gap = '0.6rem';
+        (state.about || []).forEach((p, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `<label style="font-size:0.75rem;font-weight:700;">Paragraph ${idx + 1}</label>
+            <textarea>${escapeHtml(p)}</textarea>
+            <button class="btn btn-danger" style="padding:0.2rem 0.5rem;font-size:0.72rem;width:fit-content;">Delete</button>`;
+          box.querySelector('textarea').oninput = e => { state.about[idx] = e.target.value; renderSite(); };
+          box.querySelector('button').onclick = () => { state.about.splice(idx, 1); renderSite(); renderAdminTab(); };
+          list.appendChild(box);
+        });
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn btn-cyan';
+        addBtn.textContent = '+ Add Paragraph';
+        addBtn.onclick = () => { state.about.push('New paragraph...'); renderSite(); renderAdminTab(); };
+        body.appendChild(list);
+        body.appendChild(addBtn);
+
+        const sTitle = document.createElement('label');
+        sTitle.textContent = 'Stats Cards (2×2 Grid)';
+        sTitle.style.cssText = 'font-weight:700;font-size:0.8rem;margin-top:0.5rem;';
+        body.appendChild(sTitle);
+        const sGrid = document.createElement('div');
+        sGrid.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;';
+        (state.stats || []).forEach((st, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `<input placeholder="Value" value="${escapeAttr(st.value)}"><input placeholder="Label" value="${escapeAttr(st.label)}">`;
+          const [v, l] = box.querySelectorAll('input');
+          v.oninput = e => { state.stats[idx].value = e.target.value; renderSite(); };
+          l.oninput = e => { state.stats[idx].label = e.target.value; renderSite(); };
+          sGrid.appendChild(box);
+        });
+        body.appendChild(sGrid);
+      }
+
+      if (activeTab === 'skills') {
+        body.innerHTML = `<div class="field"><label>Skills (comma-separated)</label><textarea id="fSkills">${escapeHtml((state.skills || []).join(', '))}</textarea></div>`;
+        body.querySelector('#fSkills').oninput = e => {
+          state.skills = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+          renderSite();
+        };
+      }
+
+      if (activeTab === 'projects') {
+        (state.projects || []).forEach((pr, idx) => {
+          const box = document.createElement('div');
+          box.className = 'item-box';
+          box.innerHTML = `
+            <input placeholder="Title" value="${escapeAttr(pr.title)}">
+            <textarea placeholder="Description">${escapeHtml(pr.desc)}</textarea>
+            <input placeholder="Tech stack" value="${escapeAttr(pr.tech)}">
+            <input placeholder="Project URL" value="${escapeAttr(pr.link)}">
+            <button class="btn btn-danger" style="padding:0.2rem 0.5rem;font-size:0.72rem;width:fit-content;">Delete Project</button>
+          `;
+          const [t, tech, link] = box.querySelectorAll('input');
+          const d = box.querySelector('textarea');
+          t.oninput = e => { state.projects[idx].title = e.target.value; renderSite(); };
+          d.oninput = e => { state.projects[idx].desc = e.target.value; renderSite(); };
+          tech.oninput = e => { state.projects[idx].tech = e.target.value; renderSite(); };
+          link.oninput = e => { state.projects[idx].link = e.target.value; renderSite(); };
+          box.querySelector('button').onclick = () => { state.projects.splice(idx, 1); renderSite(); renderAdminTab(); };
+          body.appendChild(box);
+        });
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn btn-cyan';
+        addBtn.textContent = '+ Add Project';
+        addBtn.onclick = () => {
+          state.projects.push({ title: 'New Project', desc: 'Short summary', tech: 'Tech Stack', link: 'https://github.com/' });
+          renderSite();
+          renderAdminTab();
+        };
+        body.appendChild(addBtn);
+      }
+
+      if (activeTab === 'contact') {
+        body.innerHTML = `
+          <div class="field"><label>Email</label><input id="fEmail" value="${escapeAttr(state.email)}"></div>
+          <div class="field"><label>GitHub URL</label><input id="fGithub" value="${escapeAttr(state.github)}"></div>
+          <div class="field"><label>LinkedIn URL</label><input id="fLinkedin" value="${escapeAttr(state.linkedin)}"></div>
+        `;
+        body.querySelector('#fEmail').oninput = e => { state.email = e.target.value; renderSite(); };
+        body.querySelector('#fGithub').oninput = e => { state.github = e.target.value; renderSite(); };
+        body.querySelector('#fLinkedin').oninput = e => { state.linkedin = e.target.value; renderSite(); };
+      }
+    }
+
+    document.getElementById('saveGithubBtn').addEventListener('click', async () => {
+      const token = sessionStorage.getItem('gh_pat');
+      if (!token) return alert('Unlock with a GitHub token to save live (or use Download data.json).');
+      if (GITHUB_OWNER === 'YOUR_GITHUB_USERNAME') {
+        return alert('Set GITHUB_OWNER at the top of index.html before saving to GitHub.');
+      }
+      saveStatus.textContent = pendingResumeFile ? 'Committing resume & data.json...' : 'Saving to GitHub...';
+      try {
+        const result = await saveToGitHub(state, token, pendingResumeFile);
+        pendingResumeFile = null;
+        renderSite();
+        if (activeTab === 'hero') renderAdminTab();
+        saveStatus.textContent = result.resumeCommitted
+          ? 'Resume & data.json committed! Vercel updates in ~15–30s.'
+          : 'Committed! Vercel will update in ~15–30s.';
+      } catch (err) {
+        saveStatus.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      a.click();
+    });
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function escapeAttr(str = '') {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
+
+    loadPortfolioData();
+  </script>
+</body>
+</html>

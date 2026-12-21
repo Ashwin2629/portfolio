@@ -1,0 +1,50 @@
+{
+  "name": "ASHWIN KARTHIK G",
+  "role": "CSE UNDERGRAD & BUILDER",
+  "heroHeadline": "CODE. BUILD. SHIP.",
+  "heroSub": "Computer Science & Engineering student crafting clean software, web apps, and database-driven systems.",
+  "resumeUrl": "resume.pdf",
+  "email": "your@email.com",
+  "github": "https://github.com/yourusername",
+  "linkedin": "https://linkedin.com/in/yourusername",
+  "about": [
+    "I'm Ashwin Karthik G, a Computer Science & Engineering undergraduate focused on building practical software from first principles.",
+    "I work across C, C++, Java, SQL/MySQL, and modern web tech\u2014turning coursework and side ideas into working projects."
+  ],
+  "stats": [
+    {
+      "value": "CSE",
+      "label": "B.Tech Undergrad"
+    },
+    {
+      "value": "Java/C++",
+      "label": "Core Languages"
+    },
+    {
+      "value": "MySQL",
+      "label": "Databases"
+    },
+    {
+      "value": "2026",
+      "label": "Building Daily"
+    }
+  ],
+  "skills": [
+    "C",
+    "C++",
+    "Java",
+    "MySQL",
+    "JDBC",
+    "HTML/CSS/JS",
+    "Git & GitHub",
+    "Data Structures"
+  ],
+  "projects": [
+    {
+      "title": "Personal Portfolio CMS",
+      "desc": "Neo-brutalist single-file portfolio with a live GitHub-backed Admin Mode and auto-deploy on Vercel.",
+      "tech": "HTML / CSS / JS / GitHub API",
+      "link": "https://github.com/yourusername/portfolio"
+    }
+  ]
+}
