@@ -526,7 +526,6 @@
       </div>
       <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
         <button class="btn" id="loginBtn">Unlock Live CMS</button>
-        <button class="btn btn-cyan" id="localPreviewBtn">Local Preview Only</button>
         <button class="btn btn-white" id="cancelLoginBtn">Cancel</button>
       </div>
     </div>
@@ -1055,10 +1054,7 @@
       openAdmin();
     });
 
-    document.getElementById('localPreviewBtn').addEventListener('click', () => {
-      loginModal.classList.remove('open');
-      openAdmin();
-    });
+   
 
     document.getElementById('cancelLoginBtn').addEventListener('click', () => loginModal.classList.remove('open'));
     document.getElementById('closeAdminBtn').addEventListener('click', () => adminPanel.classList.remove('open'));
