@@ -45,9 +45,40 @@
       "desc": "Neo-brutalist single-file portfolio with a live GitHub-backed Admin Mode and auto-deploy on Vercel.",
       "tech": "HTML / CSS / JS / GitHub API",
       "link": "https://github.com/Ashwin2629/portfolio"
+    },
+    {
+      "title": "Library-Management-System",
+      "desc": "Centralized library system for managing book inventories, student records, and issue/return workflows with organized database tracking",
+      "tech": " Java, MySQL, and database management",
+      "link": "https://github.com/Ashwin2629/Library-Management-System"
     }
   ],
   "internships": [],
   "hackathons": [],
-  "certificates": []
+  "certificates": [
+    {
+      "title": "Get Started with SQL Analytics and BI on Databricks",
+      "issuer": "simplilearn",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1Gaw51KhRMJTAzQRSeuPqoHjRjpPcO5cn/view?usp=sharing"
+    },
+    {
+      "title": "Introduction to Generative AI",
+      "issuer": "simplilearn",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1eZ-xqVMFujzuw3AaB0L83DZmKtjYJrtx/view?usp=drive_link"
+    },
+    {
+      "title": "Introduction to Computer Fundamentals ",
+      "issuer": "simplilearn",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/1_xmt4RgR-ftC-ImKJXv2Emqh6MP58vrv/view?usp=drive_link"
+    },
+    {
+      "title": "AI TOOLS WORKSHOP",
+      "issuer": "BE10X",
+      "year": "2026",
+      "url": "https://drive.google.com/file/d/19k0xh6F3jjCcoSX1zl6ZYfJKA2wff_b9/view?usp=drive_link"
+    }
+  ]
 }
